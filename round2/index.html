@@ -83,7 +83,7 @@ function aggregate(ballots){
 const demoRestaurants=[{id:'1',name:'테스트 식당 A',address:'체험용 주소',category:'한식'},{id:'2',name:'테스트 식당 B',address:'체험용 주소',category:'일식'}];
 async function rpc(name,args){
  if(demo){const db=demoStore(), n=args.p_name, b=db[n];
-  if(name==='reunion2_overview'){const roster=demoNames.map(name=>({name,submitted:!!db[name]}));const count=roster.filter(r=>r.submitted).length;return {roster,count,total:demoNames.length,calendar_start:calendarStart,calendar_end:calendarEnd,deadline,closed:Date.now()>=Date.parse(deadline),results:Date.now()>=Date.parse(deadline)&&count>0?aggregate(demoNames.filter(n=>db[n]).map(n=>db[n])):null};}
+  if(name==='reunion2_overview'){const roster=demoNames.map(name=>({name,submitted:!!db[name]}));const count=roster.filter(r=>r.submitted).length, counted=demoNames.slice(0,-1).filter(n=>db[n]);return {roster,count,total:demoNames.length,included_count:counted.length,calendar_start:calendarStart,calendar_end:calendarEnd,deadline,closed:Date.now()>=Date.parse(deadline),results:Date.now()>=Date.parse(deadline)&&counted.length>0?aggregate(counted.map(n=>db[n])):null};}
   if(name==='reunion2_search')return {places:demoRestaurants};
   if(!demoNames.includes(n))throw Error('등록되지 않은 이름입니다.');
   if(name==='reunion2_ballot'){if(!b)return null;if(b.edit_key!==args.p_edit_key)throw Error('개인 수정 코드가 일치하지 않습니다.');return b;}
@@ -99,12 +99,14 @@ function paintOverview(){const {roster,count,total,results,closed}=overview;show
  $('roster').replaceChildren(...roster.map(r=>{const a=el('div','person'+(r.submitted?' done':''));a.append(el('strong','',r.name),el('span','',r.submitted?'✓ 응답 완료':'○ 미응답'));return a}));
  const root=$('results');root.replaceChildren();
  if(!closed){const lock=el('div','result-locked');lock.append(el('div','lock','🔒'),el('h2','','결과 공개 대기'),el('p','muted','12월 19일 00:00 공개'));root.append(lock);previousComplete=false;return;}
- if(!results||count===0){root.append(el('h2','','투표 결과'),el('p','muted','미응답 11명 · 제출된 응답이 없습니다.'));return;}
+ const included=overview.included_count;
+ if(!Number.isInteger(included)||included<0||included>count){root.append(el('h2','','투표 결과'),el('p','muted','최종 결과를 준비하고 있습니다. 잠시 후 새로고침해 주세요.'));return;}
+ if(!results||included===0){root.append(el('h2','','투표 결과'),el('p','muted','집계 대상 응답이 없습니다.'));return;}
  if(!previousComplete)confetti();previousComplete=true;
- const head=el('div','result-head');head.append(el('h2','','일정 조율 결과'),el('p','muted',`응답 ${count}명 · 미응답 ${total-count}명 제외`));root.append(head);
- const all=results.dates.filter(d=>d.count===count),best=Math.max(...results.dates.map(d=>d.count));const display=all.length?all:results.dates.filter(d=>d.count===best);
- root.append(el('h3','',all.length?`응답자 전원 참석 가능 · ${all.length}일`:`응답자 전원 참석 가능일 없음 · 최대 ${best}명`));if(!all.length)root.append(el('p','hint','가장 많은 인원이 참석할 수 있는 날짜를 표시합니다.'));
- const list=el('div','result-dates');for(const d of display){const t=new Date(d.date+'T00:00:00Z'),row=el('div','result-date'+(all.length?'':' fallback'));row.append(el('span','',`${t.getUTCMonth()+1}/${t.getUTCDate()} (${weekdays[t.getUTCDay()]})`),el('small','',`${d.count}/${count}명`));list.append(row)}root.append(list);
+ const head=el('div','result-head');head.append(el('h2','','일정 조율 결과'),el('p','muted',`집계 응답 ${included}명 · 미응답 및 집계 제외자는 반영하지 않음`));root.append(head);
+ const all=results.dates.filter(d=>d.count===included),best=Math.max(...results.dates.map(d=>d.count));const display=all.length?all:results.dates.filter(d=>d.count===best);
+ root.append(el('h3','',all.length?`집계 대상 전원 참석 가능 · ${all.length}일`:`집계 대상 전원 참석 가능일 없음 · 최대 ${best}명`));if(!all.length)root.append(el('p','hint','가장 많은 인원이 참석할 수 있는 날짜를 표시합니다.'));
+ const list=el('div','result-dates');for(const d of display){const t=new Date(d.date+'T00:00:00Z'),row=el('div','result-date'+(all.length?'':' fallback'));row.append(el('span','',`${t.getUTCMonth()+1}/${t.getUTCDate()} (${weekdays[t.getUTCDay()]})`),el('small','',`${d.count}/${included}명`));list.append(row)}root.append(list);
  root.append(el('h3','','추천 식당'));
  const places=results.restaurants||[];
  for(const p of places){const row=placeCard(p);row.append(el('strong','place-votes',p.count+'명'));root.append(row)}
