@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f5f3ed">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CPL">
+<meta property="og:description" content="모임 일정 조율">
+<meta property="og:image" content="https://hxeek96.github.io/hello_cpl/mascot.png">
+<meta property="og:image:secure_url" content="https://hxeek96.github.io/hello_cpl/mascot.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta property="og:image:alt" content="CPL 마스코트">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CPL">
+<meta name="twitter:description" content="모임 일정 조율">
+<meta name="twitter:image" content="https://hxeek96.github.io/hello_cpl/mascot.png">
+<title>CPL</title>
+<link rel="stylesheet" href="style.css">
+<script src="../config.js"></script>
+</head>
+<body><main class="shell">
+<header class="hero">
+ <div class="brandbar"><span class="wordmark">CPL</span><div class="brand-right"><span class="year">2026–2027</span><span id="mode" class="mode" hidden>DEMO</span></div></div>
+ <img class="banquet" src="banquet.webp" width="1983" height="793" alt="CPL 동문들의 최후의 만찬 패러디" fetchpriority="high">
+ <div class="hero-body">
+  <div><h1>모임 일정 조율</h1><p class="hero-dates"><span>12.19(토) – 1.31(일)</span><span class="middle-dot">·</span><span>11명 · 수도권</span></p></div>
+  <div class="deadline-box"><span>투표 마감</span><strong>12.18(금) 24:00</strong></div>
+ </div>
+</header>
+<div id="banner" class="notice" hidden role="status"></div>
+<div class="workspace">
+ <div class="participation">
+<section id="access" class="panel" hidden><h2>모임 참여</h2><p class="muted">초대 코드를 입력해 주세요.</p><form id="invite-form"><label for="invite">초대 코드</label><input id="invite" autocomplete="off" required><button class="primary" type="submit">참여하기</button></form></section>
+<section id="identity" class="panel" hidden><h2>참석자 확인</h2><p class="muted">이름을 입력해 주세요. 성은 생략 가능합니다.</p><form id="name-form"><label for="name">이름</label><input id="name" placeholder="이름 입력" maxlength="20" autocomplete="off" required><div id="recovery" hidden><label for="edit-code">개인 수정 코드</label><input id="edit-code" placeholder="첫 제출 때 발급받은 코드" autocomplete="off"><p class="hint">다른 기기에서 접속하거나 브라우저 기록을 삭제한 경우 필요합니다.</p></div><p id="identity-error" class="error" role="alert" hidden></p><button class="primary" type="submit" id="enter">일정 입력하기 <span>→</span></button></form></section>
+<section id="ballot" hidden><div class="panel"><div class="section-top"><div><h2 id="greeting"></h2></div><button id="switch" class="text-button" type="button">이름 변경</button></div><p class="muted">참석 불가능한 날짜를 선택해 주세요. 평일은 저녁 기준입니다.</p><div class="legend"><span><i class="swatch available"></i> 참석 가능</span><span><i class="swatch unavailable"></i> 참석 불가</span><button id="clear-dates" class="text-button" type="button">선택 초기화</button></div><div id="calendars" class="calendars"></div><div class="date-summary"><div><span>참석 가능</span><strong id="yes-count">44일</strong></div><div><span>참석 불가</span><strong id="no-count">0일</strong></div></div></div>
+<div class="panel"><h2>식당 추천</h2><p class="muted">카카오맵에 등록된 음식점만 선택할 수 있습니다. 최대 5곳.</p><label class="checkline"><input type="checkbox" id="anywhere"> <span>추천 식당 없음</span></label><div id="restaurant-area"><label for="restaurant-search">식당 검색</label><div class="search-wrap restaurant-search"><span aria-hidden="true">⌕</span><input id="restaurant-search" placeholder="예: 강남역 고기집" autocomplete="off" maxlength="80"><button id="search-restaurant" class="text-button" type="button">검색</button></div><p class="hint">식당 이름 또는 지역과 메뉴를 입력하세요.</p><p id="search-status" class="hint" role="status" aria-live="polite"></p><div id="restaurant-results" class="restaurant-results"></div><div id="selected-restaurants" class="selected-restaurants"></div><p class="hint">장소 정보: 카카오맵</p></div></div>
+<div class="panel submit-panel"><label class="checkline"><input type="checkbox" id="confirm"> <span>선택하지 않은 모든 날짜에 참석 가능한 것으로 응답합니다.</span></label><p id="submit-error" class="error" role="alert" hidden></p><button id="submit" class="primary" type="button">제출하기 <span>→</span></button><p class="hint center">마감 전까지 수정 가능</p></div></section>
+<section id="saved" class="panel" hidden><h2>제출 완료</h2><p class="muted">마감 전까지 같은 브라우저에서 수정할 수 있습니다.</p><details><summary>다른 기기에서 수정하기 · 개인 수정 코드</summary><p class="hint">코드를 본인만 보관해주세요. 다른 사람에게 공유하지 마세요.</p><div class="code-row"><code id="saved-code"></code><button id="copy-code" class="text-button" type="button">복사</button></div></details><button id="edit" class="primary" type="button">내 응답 수정하기</button><button id="another" class="text-button center" type="button">다른 이름으로 응답하기</button></section>
+ </div>
+ <aside class="sidebar" aria-label="응답 현황 및 결과">
+<section id="status" class="panel" hidden><div class="section-top"><div><h2>응답 현황</h2></div><span id="count" class="count">0 / 11</span></div><div class="progress" role="progressbar" aria-label="응답 현황" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0"><div id="progress"></div></div><div id="roster" class="roster"></div><div class="status-foot"><span id="status-text" class="muted"></span><button id="refresh" class="text-button" type="button">새로고침 ↻</button></div></section>
+<section id="results" class="panel" hidden></section>
+ </aside>
+</div>
+<footer><strong>CPL</strong><span>최종 일정 및 장소는 단체 채팅방에서 결정합니다.</span></footer>
+</main>
+<div id="toast" class="toast" role="status" hidden></div><script>'use strict';
+const $=id=>document.getElementById(id);
+const cfg=window.REUNION_CONFIG||{};
+const demo=cfg.mode!=='live';
+const calendarStart='2026-12-19', calendarEnd='2027-01-31', deadline='2026-12-19T00:00:00+09:00';
+const dateList=Array.from({length:44},(_,i)=>new Date(Date.UTC(2026,11,19+i)).toISOString().slice(0,10));
+const weekdays=['일','월','화','수','목','금','토'];
+const demoNames=['김하늘','이바다','박가람','최나래','정다온','한이든','강하진','오서준','임수빈','문지우','조연우'];
+let invite='', overview=null, activeName='', key='', excluded=new Set(), restaurants=[], any=false, locked=false, refreshBusy=null, sessionVersion=0, previousComplete=false, polling=null;
+const namespace='lab-reunion-v2:'+(demo?'demo-deadline':cfg.url);
+const memory=new Map();
+function read(k){try{return localStorage.getItem(namespace+':'+k)??memory.get(k)??null}catch{return memory.get(k)??null}}
+function write(k,v){memory.set(k,v);try{localStorage.setItem(namespace+':'+k,v)}catch{}}
+function erase(k){memory.delete(k);try{localStorage.removeItem(namespace+':'+k)}catch{}}
+const show=(id,v=true)=>{$(id).toggleAttribute('hidden',!v)};
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function error(id,msg=''){ $(id).textContent=msg;show(id,!!msg) }
+function banner(msg=''){error('banner',msg)}
+let toastTimer;function toast(msg){$('toast').textContent=msg;show('toast');clearTimeout(toastTimer);toastTimer=setTimeout(()=>show('toast',false),3000)}
+function randomKey(){return [...crypto.getRandomValues(new Uint8Array(18))].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const cleanName=s=>s.normalize('NFC').replace(/\s/g,'');
+const cleanCode=s=>s.trim().toLowerCase();
+const getKey=n=>read('key:'+invite+':'+n)||'';
+const saveKey=(n,k)=>write('key:'+invite+':'+n,k);
+function demoStore(){try{return JSON.parse(read('ballots')||'{}')}catch{return {}}}
+function aggregate(ballots){
+ const dates=dateList.map(date=>({date,count:ballots.filter(b=>!b.unavailable.includes(date)).length}));
+ const tally=new Map(); for(const b of ballots)for(const p of b.restaurants){const prev=tally.get(p.id);tally.set(p.id,{...p,count:(prev?.count||0)+1})}
+ return {dates,restaurants:[...tally.values()].sort((a,b)=>b.count-a.count),anywhere:ballots.filter(b=>b.anywhere).length};
+}
+const demoRestaurants=[{id:'1',name:'테스트 식당 A',address:'체험용 주소',category:'한식'},{id:'2',name:'테스트 식당 B',address:'체험용 주소',category:'일식'}];
+async function rpc(name,args){
+ if(demo){const db=demoStore(), n=args.p_name, b=db[n];
+  if(name==='reunion2_overview'){const roster=demoNames.map(name=>({name,submitted:!!db[name]}));const count=roster.filter(r=>r.submitted).length, counted=demoNames.slice(0,-1).filter(n=>db[n]);return {roster,count,total:demoNames.length,included_count:counted.length,calendar_start:calendarStart,calendar_end:calendarEnd,deadline,closed:Date.now()>=Date.parse(deadline),results:Date.now()>=Date.parse(deadline)&&counted.length>0?aggregate(counted.map(n=>db[n])):null};}
+  if(name==='reunion2_search')return {places:demoRestaurants};
+  if(!demoNames.includes(n))throw Error('등록되지 않은 이름입니다.');
+  if(name==='reunion2_ballot'){if(!b)return null;if(b.edit_key!==args.p_edit_key)throw Error('개인 수정 코드가 일치하지 않습니다.');return b;}
+  if(name==='reunion2_submit'){if(Date.now()>=Date.parse(deadline))throw Error('투표가 마감되었습니다.');if(b&&b.edit_key!==args.p_edit_key)throw Error('개인 수정 코드가 일치하지 않습니다.');db[n]={edit_key:args.p_edit_key,unavailable:args.p_unavailable,restaurants:demoRestaurants.filter(p=>args.p_restaurant_ids.includes(p.id)),anywhere:args.p_anywhere};write('ballots',JSON.stringify(db));return true;}
+ }
+ const base=String(cfg.url||'').replace(/\/$/,'');if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(base)||!cfg.key||/service_role|sb_secret/i.test(cfg.key))throw Error('Supabase 설정을 확인해주세요.');
+ const ctrl=new AbortController();const timeout=setTimeout(()=>ctrl.abort(),12000);
+ try{const res=await fetch(base+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:cfg.key,'Content-Type':'application/json',...(cfg.key.startsWith('eyJ')?{Authorization:'Bearer '+cfg.key}:{})},body:JSON.stringify(args),signal:ctrl.signal,cache:'no-store'});let data;try{data=await res.json()}catch{throw Error('서버 응답을 읽을 수 없습니다. 다시 시도해주세요.')}
+ if(!res.ok)throw Error(data?.message||'서버 오류가 발생했습니다.');return data;}catch(e){if(e.name==='AbortError'||e instanceof TypeError)throw Error('연결이 불안정합니다. 잠시 후 다시 시도해주세요.');throw e}finally{clearTimeout(timeout)}
+}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<35;i++){const e=el('i','confetti');e.style.left=Math.random()*100+'vw';e.style.background=['#b6d4a2','#e1c482','#ed9b8e','#52936b'][i%4];e.style.animationDelay=Math.random()*.45+'s';e.style.setProperty('--dx',Math.random()*160-80+'px');document.body.append(e);setTimeout(()=>e.remove(),2600)}}
+function paintOverview(){const {roster,count,total,results,closed}=overview;show('status');show('results');$('count').textContent=`${count} / ${total}`;$('progress').style.width=`${count/total*100}%`;$('progress').parentNode.setAttribute('aria-valuemax',total);$('progress').parentNode.setAttribute('aria-valuenow',count);$('status-text').textContent=closed?'투표 마감 · 결과 공개':'12.18(금) 24:00 마감';if(closed)showStage('closed');
+ $('roster').replaceChildren(...roster.map(r=>{const a=el('div','person'+(r.submitted?' done':''));a.append(el('strong','',r.name),el('span','',r.submitted?'✓ 응답 완료':'○ 미응답'));return a}));
+ const root=$('results');root.replaceChildren();
+ if(!closed){const lock=el('div','result-locked');lock.append(el('div','lock','🔒'),el('h2','','결과 공개 대기'),el('p','muted','12월 19일 00:00 공개'));root.append(lock);previousComplete=false;return;}
+ const included=overview.included_count;
+ if(!Number.isInteger(included)||included<0||included>count){root.append(el('h2','','투표 결과'),el('p','muted','최종 결과를 준비하고 있습니다. 잠시 후 새로고침해 주세요.'));return;}
+ if(!results||included===0){root.append(el('h2','','투표 결과'),el('p','muted','집계 대상 응답이 없습니다.'));return;}
+ if(!previousComplete)confetti();previousComplete=true;
+ const head=el('div','result-head');head.append(el('h2','','일정 조율 결과'),el('p','muted',`집계 응답 ${included}명 · 미응답 및 집계 제외자는 반영하지 않음`));root.append(head);
+ const all=results.dates.filter(d=>d.count===included),best=Math.max(...results.dates.map(d=>d.count));const display=all.length?all:results.dates.filter(d=>d.count===best);
+ root.append(el('h3','',all.length?`집계 대상 전원 참석 가능 · ${all.length}일`:`집계 대상 전원 참석 가능일 없음 · 최대 ${best}명`));if(!all.length)root.append(el('p','hint','가장 많은 인원이 참석할 수 있는 날짜를 표시합니다.'));
+ const list=el('div','result-dates');for(const d of display){const t=new Date(d.date+'T00:00:00Z'),row=el('div','result-date'+(all.length?'':' fallback'));row.append(el('span','',`${t.getUTCMonth()+1}/${t.getUTCDate()} (${weekdays[t.getUTCDay()]})`),el('small','',`${d.count}/${included}명`));list.append(row)}root.append(list);
+ root.append(el('h3','','추천 식당'));
+ const places=results.restaurants||[];
+ for(const p of places){const row=placeCard(p);row.append(el('strong','place-votes',p.count+'명'));root.append(row)}
+ if(!places.length)root.append(el('p','muted','추천 식당 없음'));
+ root.append(el('p','hint','추천 식당 없음: '+results.anywhere+'명'));
+ root.append(el('p','hint','장소 정보: 카카오맵'));
+}
+async function refresh({quiet=false,fresh=false}={}){if(refreshBusy){if(!fresh)return refreshBusy;await refreshBusy;}const token=sessionVersion;const request=(async()=>{try{const data=await rpc('reunion2_overview',{p_invite:invite});if(token!==sessionVersion)return false;if(data.calendar_start!==calendarStart||data.calendar_end!==calendarEnd||data.total!==11||data.deadline!==deadline||typeof data.closed!=='boolean')throw Error('서버 일정 업데이트가 필요합니다. 잠시 후 다시 접속해주세요.');overview=data;paintOverview();if(!demo)banner();return true}catch(e){if(token===sessionVersion&&!quiet)banner(e.message);return false}})();refreshBusy=request;try{return await request}finally{if(refreshBusy===request)refreshBusy=null}}
+function showStage(stage){document.body.dataset.stage=stage;for(const id of ['identity','ballot','saved'])show(id,id===stage)}
+function clearIdentity(){if(overview?.closed)return;activeName='';key='';locked=false;showStage('identity');$('name').value='';$('edit-code').value='';show('recovery',false);error('identity-error');$('name').focus()}
+async function enterName(event){event?.preventDefault();if(locked||!overview||overview.closed)return;error('identity-error');const typed=cleanName($('name').value),r=overview.roster.find(r=>r.name===typed||r.name.slice(1)===typed);if(!r){error('identity-error','등록된 참석자 명단에 없는 이름입니다.');return}
+ let candidate=cleanCode($('edit-code').value)||getKey(r.name);if(r.submitted&&!candidate){show('recovery');error('identity-error','이미 제출된 응답입니다. 수정 코드를 입력해주세요.');return}
+ if(candidate&&!/^[a-f0-9]{36}$/.test(candidate)){show('recovery');error('identity-error','수정 코드 36자리를 확인해주세요.');return}
+ locked=true;$('enter').disabled=true;try{candidate=candidate||randomKey();const ballot=await rpc('reunion2_ballot',{p_invite:invite,p_name:r.name,p_edit_key:candidate});activeName=r.name;key=candidate;saveKey(activeName,key);write('last:'+invite,activeName);excluded=new Set((ballot?.unavailable||[]).filter(d=>dateList.includes(d)));restaurants=[...(ballot?.restaurants||[])];any=!!ballot?.anywhere;$('confirm').checked=!!ballot;$('greeting').textContent=activeName+' · 일정 선택';$('anywhere').checked=any;$('restaurant-search').value='';clearSearch();renderCalendar();renderRestaurants();error('submit-error');if(overview?.closed){showStage('closed');return;}showStage('ballot');$('ballot').scrollIntoView({block:'start'});
+ }catch(e){show('recovery');error('identity-error',e.message);await refresh({quiet:true})}finally{locked=false;$('enter').disabled=false}}
+function renderCalendar(){const root=$('calendars');root.replaceChildren();for(const [y,m] of [[2026,12],[2027,1]]){const month=el('div','month'),title=el('h3','',`${y}년 ${m}월`),grid=el('div','days');weekdays.forEach((w,i)=>grid.append(el('div','weekday'+(i===0?' sun':i===6?' sat':''),w)));const offset=new Date(Date.UTC(y,m-1,1)).getUTCDay();for(let i=0;i<offset;i++)grid.append(el('span'));for(let d=1;d<=31;d++){const date=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,btn=el('button','day',String(d));btn.type='button';btn.disabled=!dateList.includes(date);btn.dataset.date=date;btn.setAttribute('aria-label',`${m}월 ${d}일`);btn.setAttribute('aria-pressed',excluded.has(date));btn.onclick=()=>{excluded.has(date)?excluded.delete(date):excluded.add(date);btn.setAttribute('aria-pressed',excluded.has(date));$('confirm').checked=false;paintDateCount()};grid.append(btn)}month.append(title,grid);root.append(month)}paintDateCount()}
+function paintDateCount(){$('yes-count').textContent=(dateList.length-excluded.size)+'일';$('no-count').textContent=excluded.size+'일'}
+let searchSeq=0;
+function clearSearch(){searchSeq++;$('restaurant-results').replaceChildren();$('search-status').textContent='';$('search-restaurant').disabled=false}
+function placeCard(p){const row=el('div','place-card'),info=el('div','place-info');const name=el('strong','',p.name);info.append(name,el('span','hint',p.address),el('span','hint',p.category||'음식점'));
+ if(!demo&&/^\d+$/.test(p.id)){const link=el('a','place-link','카카오맵에서 보기 ↗');link.href='https://place.map.kakao.com/'+p.id;link.target='_blank';link.rel='noopener noreferrer';info.append(link)}
+ row.append(info);return row}
+function renderRestaurants(){show('restaurant-area',!any);const root=$('selected-restaurants');root.replaceChildren();if(any)return;if(restaurants.length)root.append(el('h3','','선택한 식당 · '+restaurants.length+'/5'));for(const p of restaurants){const row=placeCard(p),b=el('button','text-button','삭제');b.type='button';b.onclick=()=>{restaurants=restaurants.filter(x=>x.id!==p.id);renderRestaurants()};row.append(b);root.append(row)}}
+function addRestaurant(p){if(any||restaurants.some(x=>x.id===p.id))return;if(restaurants.length>=5){toast('최대 5곳까지 선택 가능합니다.');return}restaurants.push(p);renderRestaurants();toast('식당을 추가했습니다.')}
+async function searchRestaurants(){const q=$('restaurant-search').value.trim();if(q.length<2){$('search-status').textContent='검색어를 두 글자 이상 입력해 주세요.';return}const seq=++searchSeq;$('restaurant-results').replaceChildren();$('search-status').textContent='검색 중…';$('search-restaurant').disabled=true;try{const data=await rpc('reunion2_search',{p_invite:invite,p_query:q});if(seq!==searchSeq||any)return;if(data.error)throw Error(data.error);const places=data.places||[];$('search-status').textContent=places.length?'검색 결과 '+places.length+'곳':'검색 결과가 없습니다. 검색어를 변경해 주세요.';for(const p of places){const row=placeCard(p),b=el('button','text-button','선택');b.type='button';b.onclick=()=>{addRestaurant(p);if(restaurants.some(x=>x.id===p.id)){b.textContent='선택됨';b.disabled=true}};if(restaurants.some(x=>x.id===p.id)){b.textContent='선택됨';b.disabled=true}row.append(b);$('restaurant-results').append(row)}}catch(e){if(seq===searchSeq)$('search-status').textContent=e.message}finally{if(seq===searchSeq)$('search-restaurant').disabled=false}}
+async function submit(){if(locked||overview?.closed)return;error('submit-error');if(!$('confirm').checked){error('submit-error','날짜 선택을 확인하는 체크박스를 눌러주세요.');return}if(!any&&!restaurants.length){error('submit-error','식당을 선택하거나 추천 식당 없음을 체크해 주세요.');return}locked=true;$('submit').disabled=true;$('submit').textContent='저장 중…';try{await rpc('reunion2_submit',{p_invite:invite,p_name:activeName,p_edit_key:key,p_unavailable:[...excluded].sort(),p_restaurant_ids:any?[]:restaurants.map(p=>p.id),p_anywhere:any,p_calendar_start:calendarStart,p_calendar_end:calendarEnd});saveKey(activeName,key);$('saved-code').textContent=key;showStage('saved');await refresh({fresh:true});$('saved').scrollIntoView({block:'start'});toast('응답을 저장했습니다.');}catch(e){error('submit-error',e.message);await refresh({quiet:true})}finally{locked=false;$('submit').disabled=false;$('submit').textContent='제출하기 →'}}
+async function connect(code){if(!code)return;invite=code.trim();sessionVersion++;overview=null;previousComplete=false;show('access',false);show('status',false);show('results',false);showStage('');if(polling)clearInterval(polling);const ok=await refresh();if(!ok){show('access',true);return}write('invite',invite);if(!overview.closed)showStage('identity');const last=read('last:'+invite);if(last&&overview.roster.some(r=>r.name===last))$('name').value=last;polling=setInterval(()=>{if(!document.hidden)refresh({quiet:true})},15000)}
+$('invite-form').onsubmit=e=>{e.preventDefault();connect($('invite').value)};$('name-form').onsubmit=enterName;$('name').oninput=()=>{show('recovery',false);$('edit-code').value='';error('identity-error')};$('refresh').onclick=()=>refresh();$('switch').onclick=()=>{if(!locked)clearIdentity()};$('another').onclick=clearIdentity;$('edit').onclick=()=>{showStage('identity');$('name').value=activeName;enterName()};$('clear-dates').onclick=()=>{excluded.clear();$('confirm').checked=false;renderCalendar()};$('anywhere').onchange=()=>{any=$('anywhere').checked;if(any){restaurants=[];$('restaurant-search').value='';clearSearch()}renderRestaurants()};$('search-restaurant').onclick=searchRestaurants;$('restaurant-search').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();searchRestaurants()}};$('submit').onclick=submit;$('copy-code').onclick=async()=>{try{await navigator.clipboard.writeText(key);toast('수정 코드를 복사했습니다.')}catch{toast('코드를 길게 눌러 직접 복사해주세요.')}};document.addEventListener('visibilitychange',()=>{if(!document.hidden&&overview)refresh({quiet:true})});
+if(demo){show('mode');banner('체험 모드 · 이 브라우저에만 저장됩니다. 테스트 이름: 하늘, 바다, 가람, 나래, 다온, 이든, 하진, 서준, 수빈, 지우, 연우.');connect('demo')}else{const params=new URLSearchParams(location.hash.slice(1));const code=params.get('invite')||read('invite');if(params.has('invite'))history.replaceState(null,'',location.pathname+location.search);if(code)connect(code);else show('access')}
+
+</script></body></html>
+
